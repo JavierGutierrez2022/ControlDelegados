@@ -1,0 +1,70 @@
+<?php
+
+use App\Livewire\ElectoralRecordChecker\ElectoralRecordCheckerDashboard;
+use App\Livewire\ElectoralRecordImage\ElectoralRecordImageDashboard;
+use App\Livewire\ElectoralRecordOperator\ElectoralRecordOperatorDashboard;
+use App\Livewire\Result\ResultDashboard;
+use App\Livewire\Municipality\MunicipalityResultDashboard;
+use App\Livewire\User\UserDashboard;
+use App\Livewire\Reports\RealTimeTwoCandidates;
+use Illuminate\Support\Facades\Route;
+use App\Livewire\Admin\ElectoralPrecinctsPage;
+use App\Http\Controllers\ElectoralPrecinctImportController;
+
+
+
+Route::get('/', function () {
+    return view('auth:login');
+});
+
+Route::middleware([
+    'auth:sanctum',
+    config('jetstream.auth_session'),
+    'verified',
+])->group(function () {
+    Route::get('/', function () {
+        return view('dashboard');
+    })->name('dashboard');
+    Route::get('/dashboard', function () {
+        return view('dashboard');
+    })->name('dashboard');
+
+    Route::get('/ElectoralRecordImage', [ElectoralRecordImageDashboard::class, 'render'])->name('electoral-record-image.dashboard');
+    Route::get('/ElectoralRecordOperator', [ElectoralRecordOperatorDashboard::class, 'render'])->name('electoral-record-operator.dashboard');
+    Route::get('/ElectoralRecordChecker', [ElectoralRecordCheckerDashboard::class, 'render'])->name('electoral-record-checker.dashboard');
+    Route::get('/User', [UserDashboard::class, 'render'])->name('user.dashboard');
+    Route::get('/Result', [ResultDashboard::class, 'render'])->name('result.dashboard');
+    Route::get('/Municipality', [MunicipalityResultDashboard::class, 'render'])->name('municipality.dashboard');
+});
+
+Route::middleware(['auth','verified'])->group(function () {
+    Route::get('/reportes/tiempo-real', RealTimeTwoCandidates::class)->name('reports.realtime');
+});
+
+Route::middleware(['auth'])->group(function () {
+    Route::get('/admin/recintos', ElectoralPrecinctsPage::class)
+        ->name('admin.precincts');
+});
+
+Route::middleware(['auth'])->group(function () {
+    Route::get('/admin/precincts/import', [ElectoralPrecinctImportController::class, 'create'])->name('precincts.import');
+    Route::post('/admin/precincts/import', [ElectoralPrecinctImportController::class, 'store'])->name('precincts.import.store');
+    Route::get('/admin/precincts/import/template', [ElectoralPrecinctImportController::class, 'template'])->name('precincts.import.template');
+});
+
+// Página Livewire (opción 1: ruta directa al componente)
+Route::middleware(['auth'])->group(function () {
+    Route::get('/admin/precincts/import', \App\Livewire\Admin\PrecinctsImport::class)
+        ->name('precincts.import');
+
+    // Plantilla CSV
+    Route::get('/admin/precincts/import/template', [ElectoralPrecinctImportController::class, 'template'])
+        ->name('precincts.import.template');
+});
+
+Route::middleware(['auth']) // y tu middleware/permission
+    ->group(function () {
+        Route::get('/admin/mesas/recintos', function () {
+            return view('admin.tables-bulk-page');
+        })->name('admin.tables.bulk');
+    });

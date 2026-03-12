@@ -1,0 +1,88 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="900" viewBox="0 0 1400 900">
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L10,3 L0,6 Z" fill="#1f2937" />
+    </marker>
+    <style>
+      .box { fill:#ffffff; stroke:#1f2937; stroke-width:2; rx:10; }
+      .title { font: 700 18px 'Arial', sans-serif; fill:#111827; }
+      .label { font: 14px 'Arial', sans-serif; fill:#111827; }
+      .muted { font: 12px 'Arial', sans-serif; fill:#374151; }
+      .line { stroke:#1f2937; stroke-width:2; marker-end:url(#arrow); }
+      .group { fill:#f9fafb; stroke:#d1d5db; stroke-width:2; rx:14; }
+    </style>
+  </defs>
+
+  <rect class="group" x="30" y="30" width="620" height="840" />
+  <text class="title" x="50" y="65">Flujo por roles y modulos</text>
+
+  <rect class="box" x="70" y="100" width="240" height="60" />
+  <text class="label" x="90" y="135">Login / Acceso</text>
+
+  <rect class="box" x="70" y="200" width="240" height="60" />
+  <text class="label" x="90" y="235">Dashboard</text>
+
+  <line class="line" x1="190" y1="160" x2="190" y2="200" />
+
+  <rect class="box" x="70" y="300" width="240" height="60" />
+  <text class="label" x="90" y="335">Viewer: Resultados</text>
+  <text class="muted" x="90" y="355">Generales / Municipio / Reportes</text>
+
+  <rect class="box" x="330" y="300" width="240" height="60" />
+  <text class="label" x="350" y="335">Charger: Cargar acta</text>
+
+  <rect class="box" x="70" y="400" width="240" height="60" />
+  <text class="label" x="90" y="435">Operator: Llenar acta</text>
+
+  <rect class="box" x="330" y="400" width="240" height="60" />
+  <text class="label" x="350" y="435">Checker: Verificar</text>
+
+  <rect class="box" x="70" y="520" width="500" height="90" />
+  <text class="label" x="90" y="555">Admin: Recintos y Mesas</text>
+  <text class="muted" x="90" y="575">CRUD, codigos, importaciones Excel, votos masivos</text>
+  <text class="muted" x="90" y="595">Mapa geoespacial, coords extractor, liberar mesas</text>
+
+  <line class="line" x1="190" y1="260" x2="190" y2="300" />
+  <line class="line" x1="190" y1="260" x2="450" y2="300" />
+  <line class="line" x1="190" y1="260" x2="190" y2="400" />
+  <line class="line" x1="190" y1="260" x2="450" y2="400" />
+  <line class="line" x1="190" y1="260" x2="320" y2="520" />
+
+  <rect class="group" x="700" y="30" width="670" height="840" />
+  <text class="title" x="720" y="65">Flujo de actas y reportes</text>
+
+  <rect class="box" x="760" y="110" width="300" height="60" />
+  <text class="label" x="780" y="145">Seleccionar Recinto + Mesa</text>
+
+  <rect class="box" x="760" y="210" width="300" height="60" />
+  <text class="label" x="780" y="245">Cargar imagen del acta</text>
+
+  <rect class="box" x="760" y="310" width="300" height="60" />
+  <text class="label" x="780" y="345">Crear registro de acta</text>
+
+  <rect class="box" x="760" y="410" width="300" height="60" />
+  <text class="label" x="780" y="445">Llenar votos y datos</text>
+
+  <rect class="box" x="760" y="510" width="300" height="60" />
+  <text class="label" x="780" y="545">Validaciones</text>
+  <text class="muted" x="780" y="565">sumas = anfora, anfora+sin usar = habilitados</text>
+
+  <rect class="box" x="760" y="610" width="300" height="60" />
+  <text class="label" x="780" y="645">Marcar acta como fill</text>
+
+  <rect class="box" x="760" y="710" width="300" height="60" />
+  <text class="label" x="780" y="745">Verificar / Observaciones</text>
+
+  <rect class="box" x="1080" y="560" width="250" height="80" />
+  <text class="label" x="1100" y="595">Reportes en tiempo real</text>
+  <text class="muted" x="1100" y="615">por provincia/municipio</text>
+
+  <line class="line" x1="910" y1="170" x2="910" y2="210" />
+  <line class="line" x1="910" y1="270" x2="910" y2="310" />
+  <line class="line" x1="910" y1="370" x2="910" y2="410" />
+  <line class="line" x1="910" y1="470" x2="910" y2="510" />
+  <line class="line" x1="910" y1="570" x2="910" y2="610" />
+  <line class="line" x1="910" y1="670" x2="910" y2="710" />
+
+  <line class="line" x1="1060" y1="640" x2="1080" y2="600" />
+</svg>
